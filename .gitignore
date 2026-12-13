@@ -221,3 +221,65 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Testing and development caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local datasets
+/data/
+/datasets/
+
+# Trained models and experiment artifacts
+/artifacts/
+/checkpoints/
+/mlruns/
+*.pt
+*.pth
+*.onnx
+*.joblib
+*.pkl
+*.safetensors
+
+# Logs
+logs/
+*.log
+
+# Future frontend dependencies
+node_modules/
+.next/
+
+# Local IDE configuration
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

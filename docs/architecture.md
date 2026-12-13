@@ -1,0 +1,9 @@
+Initial architecture (proposed)
+MVP logical flow
+Real Bitcoin source -> ingestion adapter -> normalized transaction records -> persistent storage -> baseline risk analysis -> FastAPI -> investigation UI. Historical dataset -> separate replay/evaluation pipeline -> baseline model. Human review remains mandatory. No components are verified implemented.
+Incremental target
+Kafka transports events; Flink performs stateful stream processing; ClickHouse serves analytical queries. PostgreSQL stores application metadata. Spark and Iceberg support historical batch/lakehouse workloads when justified. Neo4j represents transaction graphs; graph neural networks follow validated baselines. Qdrant supports vector retrieval; Hybrid RAG combines lexical and vector retrieval; Corrective RAG checks retrieval quality; Agentic RAG orchestrates bounded investigation steps. MCP servers expose narrowly scoped tools. FastAPI and Next.js provide API and UI. Ethereum is a later chain adapter. MLOps, LLMOps, DevOps, evaluations and guardrails support reliability and oversight.
+Contracts and reliability
+Agree chain, transaction identifier, block reference, event/observation timestamps, source provenance, schema version and replay/live marker before ingestion. Bitcoin inputs/outputs and Ethereum accounts require distinct semantics. Preserve raw provenance, handle duplicates, reorgs, retries and rate limits. Avoid float monetary arithmetic. Use least privilege, structured logs without secrets, deterministic tests and time-aware evaluation. Model outputs include uncertainty and evidence; never label people criminals.
+Deployment
+Begin locally with minimal dependencies. Add services only after measuring resource needs and confirming free-tier or local feasibility. Production-oriented does not mean production-certified or unlimited scale.
